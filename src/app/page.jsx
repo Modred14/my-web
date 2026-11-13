@@ -29,6 +29,7 @@ import RevealRight from "./revealfright";
 import RevealChill from "./revealchill";
 import Header from "./header";
 import ChatWidget from "@/components/ChatWidget";
+import GithubContributions from "@/components/GithubContributions";
 import Link from "next/link";
 import { projects } from "@/lib/project";
 import { journey } from "@/lib/experience";
@@ -1022,6 +1023,22 @@ export default function Home() {
                     </div>
                   </RevealChill>
                 ))}
+              </div>
+            </section>
+          </Reveal>
+
+          {/* ── GitHub Contributions ── */}
+          <Reveal>
+            <section id="github" className="scroll-mt-24">
+              <div className="pt-14">
+                <div className="flex items-center justify-between mb-4 gap-3">
+                  <p className="text-[2rem] sm:text-[2.5rem] font-orbitron font-extrabold uppercase bg-gradient-to-r from-white to-neutral-400 bg-clip-text text-transparent leading-tight">
+                    GitHub Activity
+                  </p>
+                </div>
+              </div>
+              <div className="pt-6">
+                <GithubContributions />
               </div>
             </section>
           </Reveal>
