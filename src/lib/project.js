@@ -1,9 +1,17 @@
+// Project data for the portfolio.
+// Order matters: the first four entries (featured: true) are shown on the landing page.
+// New fields added to every project (safe to ignore if your components don't use them):
+//   featured -> true for landing-page projects
+//   role     -> your role on the project
+
 export const projects = [
   // ───────────── FEATURED ON LANDING PAGE (first four) ─────────────
   {
     slug: "nepo-games",
     name: "Nepogames",
     tagline: "Buy and sell game accounts. Safely.",
+    featured: true,
+    role: "Solo developer",
     stack: [
       "Next.js",
       "JavaScript",
@@ -41,6 +49,8 @@ export const projects = [
     slug: "lifeinoau",
     name: "Lifeinoau",
     tagline: "Live a whole student life on a 3D campus.",
+    featured: true,
+    role: "Solo developer",
     stack: [
       "Next.js",
       "React",
@@ -74,14 +84,16 @@ export const projects = [
       "Automated test suite for the server rules, run against an in-memory database",
       "Built solo: 3D, frontend, backend and game design",
     ],
-    link: "https://lifeinoau.com", // replace with the real live URL
+    link: "https://lifeinoau.com",
     github: "https://github.com/Modred14/lifeinoau",
-    img: "/lifeinoau.png", // add a screenshot of the map or an activity card
+    img: "/lifeinoau.png",
   },
   {
     slug: "nexopra",
     name: "Nexopra",
     tagline: "Your AI-powered opportunity scout, on WhatsApp.",
+    featured: true,
+    role: "Solo developer",
     stack: [
       "Node.js",
       "JavaScript",
@@ -119,6 +131,8 @@ export const projects = [
     slug: "tappay",
     name: "TapPay",
     tagline: "Tap. Pay. Done.",
+    featured: true,
+    role: "Frontend developer (team of 5)",
     stack: [
       "Next.js",
       "TypeScript",
@@ -155,6 +169,8 @@ export const projects = [
     slug: "escrowgo",
     name: "EscrowGo",
     tagline: "Escrow, not 'trust me.'",
+    featured: false,
+    role: "Solo developer",
     stack: [
       "Next.js",
       "JavaScript",
@@ -183,47 +199,61 @@ export const projects = [
       "Seller earnings dashboard with PDF export",
       "Admin panel with platform-wide stats and transaction oversight",
       "Cloudinary-backed product photo uploads",
-      "Built solo — full-stack and backend",
+      "Built solo — full-stack, from schema to UI",
     ],
     link: "https://escrow-go.netlify.app",
     github: "https://github.com/Modred14/EscrowGo",
     img: "/escrowgo.png",
   },
   {
-    slug: "nacos-oau-feedback",
-    name: "Nacos OAU Anonymous Feedback",
-    tagline: "Honest voices. Zero identity.",
-    stack: ["Next.js", "JavaScript", "PostgreSQL", "Tailwind CSS"],
+    slug: "offline-drop",
+    name: "OfflineDrop",
+    tagline: "Phone to laptop. No internet needed.",
+    featured: false,
+    role: "Solo developer",
+    stack: [
+      "Python",
+      "JavaScript",
+      "HTML/CSS",
+      "Netlify Functions",
+      "PostgreSQL",
+      "Neon",
+      "GitHub Actions",
+      "Netlify",
+    ],
     about:
-      "A fully anonymous feedback platform built for the NACOS OAU Chapter, enabling students to share honest opinions, suggestions and ideas anonymously.",
+      "A free, open-source desktop app that sends photos, videos and files both ways between your phone and your computer over your own Wi-Fi or hotspot — no internet, cables, accounts or cloud.",
     description: [
-      "Student feedback systems usually fail because students don't trust them. Put your name on a form and suddenly you're not being honest — you're being careful. Nacos OAU Anonymous Feedback was built to remove that friction entirely.",
-      "There are no accounts, no login screens, and no emails collected from respondents. A visitor lands on the homepage, sees the open questions created by chapter admins, picks one, and types their response. That's it. Nothing is stored except the text itself.",
-      "On the admin side, a password-protected dashboard lets chapter executives create, edit, and toggle questions on or off without touching a database. Every response is grouped under its question, with a count, a timestamp, and the ability to delete inappropriate submissions. The password never touches the frontend — it lives only in environment variables and is verified server-side via a signed JWT session.",
-      "The entire UI is built for mobile-first use, with optimistic updates throughout the admin dashboard so actions feel instant. The public-facing page is intentionally minimal — no footers asking for ratings, no cookie banners, no distractions.",
+      "Moving a file from your phone to your laptop usually means cables, a cloud upload, or a messaging app that compresses everything. OfflineDrop removes all of that: open the app, scan a QR code, and the files move directly over your local network.",
+      "The desktop app runs a small local server written in Python with no third-party packages. It shows a QR code and a local address in its window. Scanning it opens a page on the phone where you pick files to send to the laptop, and the same page lists files the computer is sharing so you can download them back to the phone.",
+      "It works in both directions. Received files land in the Downloads folder, and anything dropped into a dedicated share folder on the computer appears on the phone automatically. Sharing is controlled from the computer only, so other devices on the network can't add or remove shared files.",
+      "Beyond the app, I built a landing page on Netlify with privacy-first analytics and a password-protected admin dashboard. Windows and Mac builds are produced and published automatically by GitHub Actions on every push, so the download links always point to the latest version.",
     ],
     highlights: [
-      "Zero user accounts — no signup, no login, no email required from respondents",
-      "No IP addresses, names, or fingerprints stored — anonymity is architectural, not a promise",
-      "Password-protected admin dashboard with JWT session cookies",
-      "Admin password stored only in environment variables — never exposed to the frontend",
-      "Create, edit, activate/deactivate, and delete questions from the dashboard",
-      "View all anonymous responses grouped per question with response counts",
-      "Delete inappropriate responses without affecting others",
-      "Optimistic UI updates — admin actions reflect instantly before server confirmation",
-      "Paginated public question list with staggered animations",
-      "Mobile-responsive design with iOS Safari zoom prevention",
-      "PostgreSQL backend with a single-query grouped response fetch for performance",
-      "Built solo — full-stack, from schema to UI",
+      "Two-way transfer between phone and computer over local Wi-Fi or a phone hotspot",
+      "Works fully offline — internet is only needed to download the app",
+      "QR code pairing: scan once and the phone page opens, no typing or accounts",
+      "Zero-dependency Python server — runs with just Python 3",
+      "Windows and Mac builds compiled and released automatically with GitHub Actions",
+      "Share folder on the computer syncs to the phone, with a Stop sharing control",
+      "Only the host computer can add or remove shared files",
+      "Landing page with anonymous visit and download-click analytics on Neon Postgres",
+      "Respects Do Not Track and Global Privacy Control — no IPs, user agents or file data stored",
+      "Admin dashboard with unique visitors, live activity and daily, weekly and monthly charts",
+      "Admin login with rate limiting (5 attempts per 15 minutes) and 8-hour sessions",
+      "MIT licensed and open source",
+      "Built solo — desktop app, landing page, analytics and release pipeline",
     ],
-    link: "https://nacos.modred.dev/",
-    github: "https://github.com/Modred14/nacos-ngl",
-    img: "/nacos-feedback.png",
+    link: "https://offlinedrop.modred.dev/", // TODO: replace with the live Netlify landing page URL
+    github: "https://github.com/Modred14/phone-to-laptop",
+    img: "/offline-drop.png", // TODO: add a screenshot to /public
   },
   {
     slug: "voice-script",
     name: "VoiceScript",
     tagline: "Turn speech into text. Instantly.",
+    featured: false,
+    role: "Solo developer",
     stack: [
       "React",
       "Vite",
@@ -258,9 +288,44 @@ export const projects = [
     img: "/voice-script.png",
   },
   {
+    slug: "nacos-oau-feedback",
+    name: "Nacos OAU Anonymous Feedback",
+    tagline: "Honest voices. Zero identity.",
+    featured: false,
+    role: "Solo developer",
+    stack: ["Next.js", "JavaScript", "PostgreSQL", "Tailwind CSS"],
+    about:
+      "A fully anonymous feedback platform built for the NACOS OAU Chapter, enabling students to share honest opinions, suggestions and ideas anonymously.",
+    description: [
+      "Student feedback systems usually fail because students don't trust them. Put your name on a form and suddenly you're not being honest — you're being careful. Nacos OAU Anonymous Feedback was built to remove that friction entirely.",
+      "There are no accounts, no login screens, and no emails collected from respondents. A visitor lands on the homepage, sees the open questions created by chapter admins, picks one, and types their response. That's it. Nothing is stored except the text itself.",
+      "On the admin side, a password-protected dashboard lets chapter executives create, edit, and toggle questions on or off without touching a database. Every response is grouped under its question, with a count, a timestamp, and the ability to delete inappropriate submissions. The password never touches the frontend — it lives only in environment variables and is verified server-side via a signed JWT session.",
+      "The entire UI is built for mobile-first use, with optimistic updates throughout the admin dashboard so actions feel instant. The public-facing page is intentionally minimal — no footers asking for ratings, no cookie banners, no distractions.",
+    ],
+    highlights: [
+      "Zero user accounts — no signup, no login, no email required from respondents",
+      "No IP addresses, names, or fingerprints stored — anonymity is architectural, not a promise",
+      "Password-protected admin dashboard with JWT session cookies",
+      "Admin password stored only in environment variables — never exposed to the frontend",
+      "Create, edit, activate/deactivate, and delete questions from the dashboard",
+      "View all anonymous responses grouped per question with response counts",
+      "Delete inappropriate responses without affecting others",
+      "Optimistic UI updates — admin actions reflect instantly before server confirmation",
+      "Paginated public question list with staggered animations",
+      "Mobile-responsive design with iOS Safari zoom prevention",
+      "PostgreSQL backend with a single-query grouped response fetch for performance",
+      "Built solo — full-stack, from schema to UI",
+    ],
+    link: "https://nacos.modred.dev/",
+    github: "https://github.com/Modred14/nacos-ngl",
+    img: "/nacos-feedback.png",
+  },
+  {
     slug: "scissors",
     name: "Scissors",
     tagline: "Short links. Big impact.",
+    featured: false,
+    role: "Solo developer",
     stack: [
       "TypeScript",
       "Vue.js",
@@ -290,10 +355,13 @@ export const projects = [
     img: "/scissors.png",
   },
 
+  // ───────────── ARCHIVED (hidden from the site) ─────────────
   // {
   //   slug: "valentine-web-generator",
   //   name: "Valentine Web Generator",
   //   tagline: "Personalised love, delivered digitally.",
+  //   featured: false,
+  //   role: "Solo developer",
   //   stack: [
   //     "Next.js",
   //     "JavaScript",
@@ -325,3 +393,8 @@ export const projects = [
   //   img: "/val-app.png",
   // },
 ];
+
+// Convenience helpers
+export const featuredProjects = projects.filter((p) => p.featured);
+export const otherProjects = projects.filter((p) => !p.featured);
+export const getProject = (slug) => projects.find((p) => p.slug === slug);
