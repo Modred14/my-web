@@ -31,7 +31,7 @@ import Header from "./header";
 import ChatWidget from "@/components/ChatWidget";
 import GithubContributions from "@/components/GithubContributions";
 import Link from "next/link";
-import { projects } from "@/lib/project";
+import { projects, featuredProjects } from "@/lib/project";
 import { journey } from "@/lib/experience";
 
 function ProjectsScroller({ projects = [], header = null, footer = null }) {
@@ -352,7 +352,7 @@ function ProjectsScroller({ projects = [], header = null, footer = null }) {
                       </span>
                       <div className="h-px w-8 bg-neutral-400/20" />
                       <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-600">
-                        Web App
+                        {project.role}
                       </span>
                     </div>
 
@@ -936,7 +936,7 @@ export default function Home() {
           {/* ── Projects ── */}
           <section className="" id="projects">
             <ProjectsScroller
-              projects={projects.slice(0, 4)}
+              projects={featuredProjects}
               header={
                 <>
                   <div className="flex items-center justify-between mb-4">
@@ -967,7 +967,7 @@ export default function Home() {
               footer={
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                   <p className="text-sm text-gray-600">
-                    Showing {Math.min(4, projects.length)} of {projects.length}{" "}
+                    Showing {featuredProjects.length} of {projects.length}{" "}
                     projects
                   </p>
                   <Link

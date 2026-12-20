@@ -1,6 +1,6 @@
 // /src/lib/CvGenrator.js
 "use client";
-import { projects } from "@/lib/project";
+import { featuredProjects } from "@/lib/project";
 import { journey } from "@/lib/experience";
 
 // ─── Personal constants ───────────────────────────────────────────────────
@@ -83,7 +83,7 @@ function buildCVHTML() {
     .join("");
 
   // 2 projects, 3 highlights each
-  const projItems = projects
+  const projItems = featuredProjects
     .slice(0, 3)
     .map(
       (p) => `

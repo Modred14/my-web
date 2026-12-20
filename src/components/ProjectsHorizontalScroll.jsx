@@ -344,7 +344,7 @@ export default function ProjectsHorizontalScroll({
                       </span>
                       <div className="h-px w-8 bg-neutral-400/20" />
                       <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-600">
-                        Web App
+                        {project.role}
                       </span>
                     </div>
 

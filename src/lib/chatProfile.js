@@ -68,7 +68,8 @@ const PROJECT_NOTES = {
 
 function projectLine(p) {
   const parts = [
-    `${p.name}: ${p.tagline}`,
+    `${p.name}${p.featured ? " (featured on the landing page)" : ""}: ${p.tagline}`,
+    `Modred's role: ${p.role}.`,
     p.about,
     `Tech: ${p.stack.join(", ")}.`,
     `Key points: ${p.highlights.join("; ")}.`,
@@ -105,7 +106,7 @@ function buildFacts() {
 
     `EXPERIENCE (most relevant first as listed on the site)\n${journey.map(roleLine).join("\n")}`,
 
-    `PROJECTS (all of them; the site shows the first four as featured)\n${projects.map(projectLine).join("\n")}`,
+    `PROJECTS (all of them; the ones marked featured are shown on the landing page)\n${projects.map(projectLine).join("\n")}`,
 
     `EDUCATION\n${PROFILE.education.map((e) => `- ${e}`).join("\n")}`,
 

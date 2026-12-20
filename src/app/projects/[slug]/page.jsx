@@ -16,7 +16,7 @@ import {
   Mail,
   Linkedin,
 } from "lucide-react";
-import { projects } from "@/lib/project";
+import { projects, getProject } from "@/lib/project";
 import Header from "@/app/header";
 import RevealChill from "@/app/revealchill";
 import Reveal from "@/app/reavel";
@@ -24,7 +24,7 @@ import Reveal from "@/app/reavel";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const project = projects.find((p) => p.slug === slug);
+  const project = getProject(slug);
   if (!project) return notFound();
  function scrollToTop() {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -113,7 +113,10 @@ export default function ProjectDetail() {
                 <div className="flex items-center gap-3 mb-3">
                   <div className="h-px w-6 bg-neutral-400/60" />
                   <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-neutral-400/70">
-                    Featured Project
+                    {project.featured ? "Featured Project" : "Project"}
+                  </span>
+                  <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-600">
+                    · {project.role}
                   </span>
                 </div>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.02] tracking-tight">
